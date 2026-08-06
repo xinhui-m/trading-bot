@@ -1,0 +1,11 @@
+mode: dry_run
+currency: CNY
+
+# This file is an example for the first dry-run version.
+# The CLI does not read YAML yet, so we avoid adding a YAML dependency too early.
+symbols:
+  600519:       #贵州茅台
+    buy_below: 180.0    #currency need to be CNY not USD
+    sell_above: 210.0
+    stop_loss: 170.0
+    max_position_cny: 7000.0
