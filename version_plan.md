@@ -1,31 +1,31 @@
-Version 0
+v0
 ---------
 dry-run
 CLI
 PriceRule
 Buy/Sell/Hold
 
-8/6 strategy, main, config exampl
+8/6 strategy, main, config examples
 
-Version 0.5
+v0.5
 ------------
 yaml connect
 
-Version 1
+v1
 ------------
 Fetch live price with yfinance
 
-Version 2
+v2
 ------------
 loop 
 fetch--> evaluate -->sleep
 
-Version 3
+v3
 ------------
 notebook
 csv
 
-Version 4
+v4
 ------------
 Connnect to Broker API
 

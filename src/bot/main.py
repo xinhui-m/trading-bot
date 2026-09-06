@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-#argparse is a module for parsing command-line arguments and options
 
 try:
     from .strategy import PriceRule, evaluate_price
@@ -33,16 +32,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> None:
-    args = build_parser().parse_args()
-    #build_parser() creates the parser objec
-    #parse_args() parses the command-line arguments and returns them as an object with attributes corresponding to the defined arguments.
-    rule = PriceRule(
-        symbol=args.symbol.upper(),
-        buy_below=args.buy_below,
-        sell_above=args.sell_above,
-        stop_loss=args.stop_loss,
-    )
-    signal = evaluate_price(rule, args.price, shares_owned=args.shares_owned)
+    parser = build_parser()
+    args = parser.parse_args()
+
+    try:
+        rule = PriceRule(
+            symbol=args.symbol,
+            buy_below=args.buy_below,
+            sell_above=args.sell_above,
+            stop_loss=args.stop_loss,
+        )
+        signal = evaluate_price(rule, args.price, shares_owned=args.shares_owned)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     print(
         f"{signal.symbol} price={signal.price:.2f} "
