@@ -1,11 +1,16 @@
 mode: dry_run
-currency: CNY
+base_currency: CNY
 
-# This file is an example for the first dry-run version.
-# The CLI does not read YAML yet, so we avoid adding a YAML dependency too early.
+# Hypothetical A-share prices in CNY, not market quotes.
 symbols:
-  "600519":       
-    buy_below: 180.0    #currency need to be CNY not USD
+  "600519":
+    market: CN_A
+    quote_currency: CNY
+    buy_below: 180.0
     sell_above: 210.0
     stop_loss: 170.0
-    max_position_cny: 7000.0
+    max_position_cny: 7000.0  # Metadata only; not enforced.
+  "000001":
+    market: CN_A
+    quote_currency: CNY
+    sell_above: 12
